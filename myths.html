@@ -1,0 +1,1598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Myths & Facts - B-Link Samtse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background-color: #c8102e;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Main Content Styles */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem 3rem;
+        }
+        
+        .page-title {
+            text-align: center;
+            margin: 3rem 0;
+            color: #c8102e;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: #c8102e;
+            border-radius: 2px;
+        }
+        
+        /* Full Width Split Quote Section */
+        .quote-section {
+            display: flex;
+            min-height: 500px;
+            width: 100%;
+            margin-bottom: 0;
+        }
+        
+        .quote-content {
+            flex: 1;
+            background-color: #1a3a5f;
+            color: white;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .quote {
+            font-size: 2.5rem;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+            line-height: 1.3;
+            font-weight: 300;
+        }
+        
+        .quote-author {
+            font-size: 1.5rem;
+            font-weight: 500;
+            align-self: flex-end;
+        }
+        
+        .quote-image {
+            flex: 1;
+            background: url('f.jpg') center/cover no-repeat;
+            min-height: 300px;
+        }
+        
+        .myths-facts-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid;
+            color: #c8102e;
+        }
+        
+        .myths-section .section-title {
+            border-bottom-color: #c8102e;
+        }
+        
+        .facts-section .section-title {
+            border-bottom-color: #1a3a5f;
+        }
+        
+        .myths-list, .facts-list {
+            list-style: none;
+        }
+        
+        .myths-list li, .facts-list li {
+            background-color: white;
+            padding: 1.2rem;
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: flex-start;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .myths-list li:hover, .facts-list li:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+        
+        .myths-list li {
+            border-left: 4px solid #c8102e;
+        }
+        
+        .facts-list li {
+            border-left: 4px solid #1a3a5f;
+        }
+        
+        .myth-icon, .fact-icon {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+            min-width: 30px;
+        }
+        
+        .myth-icon {
+            color: #c8102e;
+        }
+        
+        .fact-icon {
+            color: #1a3a5f;
+        }
+        
+        .myth-text, .fact-text {
+            flex: 1;
+        }
+        
+        .additional-info {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .additional-info h3 {
+            color: #c8102e;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .additional-info p {
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+        
+        .additional-info ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .additional-info li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 2rem;
+            background-color: #1a3a5f;
+            color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .cta-section h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .cta-section p {
+            margin-bottom: 1.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: white;
+            color: #1a3a5f;
+            padding: 0.8rem 2rem;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            border: none;
+        }
+        
+        .btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 2000;
+            overflow-y: auto;
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2.5rem;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            position: relative;
+            animation: modalFadeIn 0.3s;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+        
+        .close-btn:hover {
+            color: #c8102e;
+        }
+        
+        .modal-logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .modal-logo img {
+            height: 70px;
+            width: auto;
+        }
+        
+        .modal-title {
+            text-align: center;
+            color: #c8102e;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        .modal-subtitle {
+            text-align: center;
+            color: #555;
+            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            border-color: #c8102e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.2);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+            margin-bottom: 0;
+        }
+        
+        .modal-btn {
+            width: 100%;
+            background-color: #c8102e;
+            color: white;
+            border: none;
+            padding: 0.9rem;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 0.5rem;
+        }
+        
+        .modal-btn:hover {
+            background-color: #a50d25;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+        
+        .form-footer a {
+            color: #c8102e;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+        
+        .terms {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .terms input {
+            margin-top: 0.2rem;
+        }
+        
+        .terms label {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.4;
+        }
+        
+        .terms a {
+            color: #c8102e;
+            text-decoration: none;
+        }
+        
+        .terms a:hover {
+            text-decoration: underline;
+        }
+        
+        .success-message {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #2e7d32;
+            display: none;
+        }
+        
+        .success-message i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .user-type-selector {
+            display: flex;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid #ddd;
+        }
+        
+        .user-type-btn {
+            flex: 1;
+            padding: 0.8rem;
+            text-align: center;
+            background-color: #f5f5f5;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .user-type-btn.active {
+            background-color: #c8102e;
+            color: white;
+        }
+        
+        .limit-message {
+            background-color: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 4px;
+            padding: 0.8rem;
+            text-align: center;
+            margin-bottom: 1rem;
+            color: #856404;
+            font-size: 0.9rem;
+            display: none;
+        }
+        
+        /* Enhanced Footer Styles */
+        footer {
+            background: linear-gradient(to right, #222, #333);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 0;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .footer-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-width: 300px;
+        }
+        
+        .footer-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #c8102e;
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            color: #c8102e;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .contact-info i {
+            color: #c8102e;
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .contact-info span {
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: #c8102e;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+        
+        /* Floating Time Icon */
+        .floating-time {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #c8102e;
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            z-index: 1000;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-time:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+        }
+        
+        .floating-time i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        .floating-time .time-text {
+            font-size: 0.65rem;
+            font-weight: bold;
+            text-align: center;
+            line-height: 1.1;
+        }
+        
+        .time-tooltip {
+            position: absolute;
+            bottom: 80px;
+            right: 0;
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+        
+        .floating-time:hover .time-tooltip {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .quote-section {
+                flex-direction: column;
+                min-height: auto;
+            }
+            
+            .quote-content {
+                padding: 3rem 2rem;
+            }
+            
+            .quote {
+                font-size: 2rem;
+            }
+            
+            .quote-image {
+                min-height: 250px;
+            }
+            
+            .myths-facts-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .page-title {
+                font-size: 2rem;
+            }
+            
+            .floating-time {
+                bottom: 20px;
+                right: 20px;
+                width: 60px;
+                height: 60px;
+            }
+            
+            .floating-time i {
+                font-size: 1rem;
+            }
+            
+            .floating-time .time-text {
+                font-size: 0.55rem;
+            }
+            
+            .time-tooltip {
+                font-size: 0.8rem;
+                padding: 8px 12px;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-heading::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-logo {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .form-row .form-group {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="t.jpg" alt="B-Link Samtse Logo" class="logo-img">
+            <div class="logo-text">B-Link Samtse</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="awareness.html">Awareness</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <!-- Removed auth-buttons div -->
+    </header>
+
+    <!-- Full Width Split Quote Section -->
+    <div class="quote-section">
+        <div class="quote-content">
+            <p class="quote">"Myths stop us, facts save lives – know the truth about blood donation"</p>
+            <p class="quote-author">- B-Link Samtse</p>
+        </div>
+        <div class="quote-image">
+            <!-- Image f.jpg will be displayed here -->
+        </div>
+    </div>
+
+    <main class="main-content">
+        <h1 class="page-title">Myth and Facts</h1>
+        
+        <div class="myths-facts-container">
+            <div class="myths-section">
+                <h2 class="section-title">MYTHS</h2>
+                <ul class="myths-list">
+                    <li>
+                        <div class="myth-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="myth-text">
+                            <p>Donating blood makes you weak.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="myth-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="myth-text">
+                            <p>You can get infected (HIV, Hepatitis) by donating blood.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="myth-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="myth-text">
+                            <p>Only people with rare blood groups need to donate.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="myth-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="myth-text">
+                            <p>Women should not donate blood.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="myth-icon">
+                            <i class="fas fa-times-circle"></i>
+                        </div>
+                        <div class="myth-text">
+                            <p>Older people cannot donate.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="facts-section">
+                <h2 class="section-title">FACTS</h2>
+                <ul class="facts-list">
+                    <li>
+                        <div class="fact-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fact-text">
+                            <p>Body replaces blood in 1–2 days. Normal activities same day.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="fact-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fact-text">
+                            <p>Equipment is sterile and disposable—no infection risk.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="fact-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fact-text">
+                            <p>All blood groups are needed.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="fact-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fact-text">
+                            <p>Healthy women can donate too.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <div class="fact-icon">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="fact-text">
+                            <p>Ages 18–60 (65 with advice) can donate.</p>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="additional-info">
+            <h3>Why Blood Donation Matters</h3>
+            <p>Blood donation is a safe and simple procedure that can save lives. Every day, thousands of people need blood transfusions for various medical conditions, surgeries, and emergencies. Your single donation can help up to three different patients.</p>
+            
+            <h3>Common Concerns Addressed</h3>
+            <p>Many potential donors have concerns about the donation process. Here are some additional facts:</p>
+            <ul>
+                <li>The entire donation process takes about 10-15 minutes</li>
+                <li>You can donate blood every 56 days (approximately 8 weeks)</li>
+                <li>There is no risk of contracting diseases as all equipment is sterile and used only once</li>
+                <li>Most people feel perfectly fine after donating and can resume normal activities</li>
+            </ul>
+        </div>
+        
+        <div class="cta-section">
+            <h3>Ready to Make a Difference?</h3>
+            <p>Now that you know the facts, consider becoming a blood donor. Your donation could save someone's life.</p>
+            <button class="btn" id="donateNowBtn">BECOME A DONOR TODAY</button>
+        </div>
+    </main>
+
+    <!-- Enhanced Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="t.jpg" alt="B-Link Samtse Logo" class="footer-logo-img">
+                    <div class="footer-logo-text">B-Link Samtse</div>
+                </div>
+                <p class="footer-description">
+                    Saving lives through voluntary blood donation. Join our community of heroes and make a difference in someone's life today.
+                </p>
+                <div class="social-links">
+                    <a href="https://share.google/XkWl638X7sPEdINGM" class="social-link" aria-label="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://share.google/C0ogXNsZNHdPaPQbt" class="social-link" aria-label="Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="https://share.google/hZKMKsraaNqESvwmN" class="social-link" aria-label="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="https://share.google/E2cOvc53EgQTay8mY" class="social-link" aria-label="LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="eligibility.html"><i class="fas fa-chevron-right"></i> Donor Eligibility</a></li>
+                    <li><a href="btypes.html"><i class="fas fa-chevron-right"></i> Blood Types</a></li>
+                    <li><a href="success-stories.html"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="success-stories.html"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                    <li><a href="request.html"><i class="fas fa-chevron-right"></i> Request Blood</a></li>
+                    <li><a href="https://share.google/q9gcfHFFn7hBuBo48" target="_blank"><i class="fas fa-chevron-right"></i> Blood Donation Guidelines</a></li>
+                    <li><a href="https://youtu.be/FXmkVg8a2Mo?si=aYDvx06rSHSM7jWk" target="_blank"><i class="fas fa-chevron-right"></i> Educational Video</a></li>
+                    <li><a href="https://share.google/1bV3zoJfUjJyYHVvh" target="_blank"><i class="fas fa-chevron-right"></i> Health & Safety Info</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Contact Info</h3>
+                <ul class="contact-info">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>Samtse, Bhutan</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <span>+975-XX-XXXXXX</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <span>info@blinksamtse.org</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-clock"></i>
+                        <span>Mon - Sat: 9:00 AM - 4:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 B-Link Samtse. All rights reserved.</p>
+            <p>Designed with <i class="fas fa-heart" style="color: #c8102e;"></i> to save lives</p>
+        </div>
+    </footer>
+
+    <!-- Floating Time Icon -->
+    <div class="floating-time" id="floatingTime">
+        <i class="fas fa-clock"></i>
+        <div class="time-text">9 AM - 4 PM</div>
+        <div class="time-tooltip" id="timeTooltip">
+            Hospital Hours: 9:00 AM - 4:00 PM<br>
+            Open Monday to Saturday
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeLogin">&times;</span>
+            <div class="modal-logo">
+                <img src="t.jpg" alt="B-Link Samtse Logo">
+            </div>
+            <h2 class="modal-title">B-Link Samtse</h2>
+            <p class="modal-subtitle">Donate and Save Life.</p>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email, Phone or Hospital Code</label>
+                    <input type="text" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                
+                <button type="submit" class="modal-btn">Log In</button>
+            </form>
+            
+            <div class="form-footer">
+                <a id="forgotPasswordLink">Forgot Password?</a>
+            </div>
+            
+            <div class="form-footer">
+                <a id="createAccountLink">Create New Account</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Modal -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeRegister">&times;</span>
+            <div class="modal-logo">
+                <img src="t.jpg" alt="B-Link Samtse Logo">
+            </div>
+            <h2 class="modal-title">Create Your Account</h2>
+            <p class="modal-subtitle">Join B-Link Samtse to become a blood donor and help save lives</p>
+            
+            <!-- User Type Selector -->
+            <div class="user-type-selector">
+                <button type="button" class="user-type-btn active" id="donorTypeBtn">Blood Donor</button>
+                <button type="button" class="user-type-btn" id="bankTypeBtn">Hospital Staff</button>
+            </div>
+            
+            <!-- Donor Registration Form -->
+            <form id="donorRegisterForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="regEmail">Email Address</label>
+                    <input type="email" id="regEmail" name="regEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="regPassword">Password</label>
+                        <input type="password" id="regPassword" name="regPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" name="confirmPassword" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="dateOfBirth">Date of Birth</label>
+                    <input type="date" id="dateOfBirth" name="dateOfBirth" required>
+                </div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="agreeTerms" name="agreeTerms" required>
+                    <label for="agreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I confirm that I meet the donor eligibility requirements.</label>
+                </div>
+                
+                <button type="submit" class="modal-btn">Create Account</button>
+            </form>
+            
+            <!-- Hospital Staff Registration Form -->
+            <form id="bankRegisterForm" style="display: none;">
+                <div class="limit-message" id="limitMessage">
+                    <i class="fas fa-exclamation-triangle"></i> Hospital staff registration is currently unavailable.
+                </div>
+                
+                <div class="form-group">
+                    <label for="bankCode">Hospital Code</label>
+                    <input type="text" id="bankCode" name="bankCode" required placeholder="Enter your assigned hospital code">
+                    <small style="color: #666; font-size: 0.8rem;">Contact administrator for your hospital code</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bankEmail">Email Address</label>
+                    <input type="email" id="bankEmail" name="bankEmail" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bankPhone">Phone Number</label>
+                    <input type="tel" id="bankPhone" name="bankPhone" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bankPassword">Password</label>
+                        <input type="password" id="bankPassword" name="bankPassword" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bankConfirmPassword">Confirm Password</label>
+                        <input type="password" id="bankConfirmPassword" name="bankConfirmPassword" required>
+                    </div>
+                </div>
+                
+                <div class="terms">
+                    <input type="checkbox" id="bankAgreeTerms" name="bankAgreeTerms" required>
+                    <label for="bankAgreeTerms">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>. I confirm that I am authorized hospital staff.</label>
+                </div>
+                
+                <button type="submit" class="modal-btn" id="bankRegisterBtn">Register Hospital Staff</button>
+            </form>
+            
+            <div class="success-message" id="registerSuccess">
+                <i class="fas fa-check-circle"></i>
+                <span>Account created successfully! You can now login.</span>
+            </div>
+            
+            <div class="form-footer">
+                <a id="backToLogin">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Forgot Password Modal -->
+    <div class="modal" id="forgotModal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeForgot">&times;</span>
+            <div class="modal-logo">
+                <img src="t.jpg" alt="B-Link Samtse Logo">
+            </div>
+            <h2 class="modal-title">Reset Your Password</h2>
+            <p class="modal-subtitle">Enter your email address and we'll send you a link to reset your password.</p>
+            
+            <form id="forgotForm">
+                <div class="form-group">
+                    <label for="forgotEmail">Email Address</label>
+                    <input type="email" id="forgotEmail" name="forgotEmail" required placeholder="Enter your registered email">
+                </div>
+                
+                <button type="submit" class="modal-btn">Send Reset Link</button>
+            </form>
+            
+            <div class="success-message" id="forgotSuccess">
+                <i class="fas fa-check-circle"></i>
+                <span>Password reset link has been sent to your email!</span>
+            </div>
+            
+            <div class="form-footer">
+                <a id="backToLoginFromForgot">Back to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DOM Elements
+        const donateNowBtn = document.getElementById('donateNowBtn');
+        const loginModal = document.getElementById('loginModal');
+        const registerModal = document.getElementById('registerModal');
+        const forgotModal = document.getElementById('forgotModal');
+        const closeLogin = document.getElementById('closeLogin');
+        const closeRegister = document.getElementById('closeRegister');
+        const closeForgot = document.getElementById('closeForgot');
+        const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+        const createAccountLink = document.getElementById('createAccountLink');
+        const backToLogin = document.getElementById('backToLogin');
+        const backToLoginFromForgot = document.getElementById('backToLoginFromForgot');
+        const loginForm = document.getElementById('loginForm');
+        const donorRegisterForm = document.getElementById('donorRegisterForm');
+        const bankRegisterForm = document.getElementById('bankRegisterForm');
+        const forgotForm = document.getElementById('forgotForm');
+        const registerSuccess = document.getElementById('registerSuccess');
+        const forgotSuccess = document.getElementById('forgotSuccess');
+        const donorTypeBtn = document.getElementById('donorTypeBtn');
+        const bankTypeBtn = document.getElementById('bankTypeBtn');
+        const limitMessage = document.getElementById('limitMessage');
+        const bankRegisterBtn = document.getElementById('bankRegisterBtn');
+
+        // User data storage
+        let users = JSON.parse(localStorage.getItem('bloodDonationUsers')) || [];
+        let bloodBanks = JSON.parse(localStorage.getItem('bloodBanks')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+
+        // Valid hospital codes
+        const validHospitalCodes = [
+            '08230101', '08230102', '08230103', '08230104', '08230105'
+        ];
+
+        // Check if user is already logged in
+        if (currentUser) {
+            // User is logged in, redirect to appropriate dashboard
+            if (currentUser.type === 'bloodBank') {
+                window.location.href = 'bdashboard.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        }
+
+        // Check if hospital code is already registered
+        function isHospitalCodeRegistered(code) {
+            return bloodBanks.some(bank => bank.bankCode === code);
+        }
+
+        // Check if hospital registration is available
+        function isHospitalRegistrationAvailable() {
+            return bloodBanks.length < 5;
+        }
+
+        // Update hospital registration form based on availability
+        function updateHospitalRegistrationForm() {
+            const isAvailable = isHospitalRegistrationAvailable();
+            
+            if (!isAvailable) {
+                limitMessage.style.display = 'block';
+                bankRegisterBtn.disabled = true;
+                bankRegisterBtn.style.backgroundColor = '#6c757d';
+                bankRegisterBtn.style.cursor = 'not-allowed';
+                bankRegisterBtn.textContent = 'Registration Full';
+            } else {
+                limitMessage.style.display = 'none';
+                bankRegisterBtn.disabled = false;
+                bankRegisterBtn.style.backgroundColor = '#c8102e';
+                bankRegisterBtn.style.cursor = 'pointer';
+                bankRegisterBtn.textContent = 'Register Hospital Staff';
+            }
+        }
+
+        // Event Listeners for login/registration
+        donateNowBtn.addEventListener('click', () => {
+            // Set redirect flag for successful registration
+            localStorage.setItem('redirectToDashboard', 'true');
+            openModal(loginModal);
+        });
+
+        closeLogin.addEventListener('click', () => closeModal(loginModal));
+        closeRegister.addEventListener('click', () => closeModal(registerModal));
+        closeForgot.addEventListener('click', () => closeModal(forgotModal));
+        
+        forgotPasswordLink.addEventListener('click', () => {
+            closeModal(loginModal);
+            openModal(forgotModal);
+        });
+        
+        createAccountLink.addEventListener('click', () => {
+            closeModal(loginModal);
+            openModal(registerModal);
+            updateHospitalRegistrationForm();
+        });
+        
+        backToLogin.addEventListener('click', () => {
+            closeModal(registerModal);
+            openModal(loginModal);
+        });
+        
+        backToLoginFromForgot.addEventListener('click', () => {
+            closeModal(forgotModal);
+            openModal(loginModal);
+        });
+        
+        loginForm.addEventListener('submit', handleLogin);
+        donorRegisterForm.addEventListener('submit', handleDonorRegister);
+        bankRegisterForm.addEventListener('submit', handleBankRegister);
+        forgotForm.addEventListener('submit', handleForgotPassword);
+
+        // User type selector
+        donorTypeBtn.addEventListener('click', () => {
+            donorTypeBtn.classList.add('active');
+            bankTypeBtn.classList.remove('active');
+            donorRegisterForm.style.display = 'block';
+            bankRegisterForm.style.display = 'none';
+        });
+
+        bankTypeBtn.addEventListener('click', () => {
+            bankTypeBtn.classList.add('active');
+            donorTypeBtn.classList.remove('active');
+            bankRegisterForm.style.display = 'block';
+            donorRegisterForm.style.display = 'none';
+            updateHospitalRegistrationForm();
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === loginModal) closeModal(loginModal);
+            if (e.target === registerModal) closeModal(registerModal);
+            if (e.target === forgotModal) closeModal(forgotModal);
+        });
+
+        // Modal Functions
+        function openModal(modal) {
+            modal.style.display = 'block';
+        }
+
+        function closeModal(modal) {
+            modal.style.display = 'none';
+        }
+
+        // Form Handlers
+        function handleLogin(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Check if user exists in donors
+            let user = users.find(u => (u.email === email || u.phone === email) && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                window.location.href = 'dashboard.html';
+                return;
+            }
+            
+            // Check if user exists in blood banks (by email, phone, or bank code)
+            user = bloodBanks.find(b => 
+                (b.email === email || b.phone === email || b.bankCode === email) && 
+                b.password === password
+            );
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                window.location.href = 'bdashboard.html';
+                return;
+            }
+            
+            alert('Invalid email/phone/code or password. Please try again.');
+        }
+
+        function handleDonorRegister(e) {
+            e.preventDefault();
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('regEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const dateOfBirth = document.getElementById('dateOfBirth').value;
+            const agreeTerms = document.getElementById('agreeTerms').checked;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                alert('You must agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            if (users.find(u => u.email === email)) {
+                alert('An account with this email already exists. Please login instead.');
+                return;
+            }
+            
+            const newUser = {
+                id: Date.now().toString(),
+                type: 'donor',
+                firstName,
+                lastName,
+                email,
+                phone,
+                password,
+                dateOfBirth,
+                joinDate: new Date().toISOString(),
+                donations: 0,
+                lastDonation: null
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('bloodDonationUsers', JSON.stringify(users));
+            
+            registerSuccess.style.display = 'block';
+            donorRegisterForm.reset();
+            
+            const shouldRedirect = localStorage.getItem('redirectToDashboard');
+            
+            if (shouldRedirect === 'true') {
+                currentUser = newUser;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                setTimeout(() => {
+                    closeModal(registerModal);
+                    localStorage.removeItem('redirectToDashboard');
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            } else {
+                setTimeout(() => {
+                    closeModal(registerModal);
+                    openModal(loginModal);
+                    registerSuccess.style.display = 'none';
+                }, 2000);
+            }
+        }
+
+        function handleBankRegister(e) {
+            e.preventDefault();
+            const bankCode = document.getElementById('bankCode').value;
+            const email = document.getElementById('bankEmail').value;
+            const phone = document.getElementById('bankPhone').value;
+            const password = document.getElementById('bankPassword').value;
+            const confirmPassword = document.getElementById('bankConfirmPassword').value;
+            const agreeTerms = document.getElementById('bankAgreeTerms').checked;
+            
+            // Validate hospital code
+            if (!validHospitalCodes.includes(bankCode)) {
+                alert('Invalid hospital code. Please check with your administrator.');
+                return;
+            }
+            
+            if (isHospitalCodeRegistered(bankCode)) {
+                alert('This hospital code is already registered. Please contact administrator.');
+                return;
+            }
+            
+            if (!isHospitalRegistrationAvailable()) {
+                alert('Hospital staff registration is full. Maximum 5 accounts allowed.');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            if (!agreeTerms) {
+                alert('You must agree to the Terms of Service and Privacy Policy');
+                return;
+            }
+            
+            const newBank = {
+                id: Date.now().toString(),
+                type: 'bloodBank',
+                bankCode,
+                email,
+                phone,
+                password,
+                joinDate: new Date().toISOString(),
+                appointments: [],
+                donors: []
+            };
+            
+            bloodBanks.push(newBank);
+            localStorage.setItem('bloodBanks', JSON.stringify(bloodBanks));
+            
+            registerSuccess.style.display = 'block';
+            registerSuccess.innerHTML = `<i class="fas fa-check-circle"></i><span>Hospital staff account registered successfully! You can now login.</span>`;
+            
+            bankRegisterForm.reset();
+            
+            setTimeout(() => {
+                currentUser = newBank;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                closeModal(registerModal);
+                window.location.href = 'bdashboard.html';
+            }, 3000);
+        }
+
+        function handleForgotPassword(e) {
+            e.preventDefault();
+            const email = document.getElementById('forgotEmail').value;
+            
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+            
+            let userExists = users.find(u => u.email === email);
+            
+            if (!userExists) {
+                userExists = bloodBanks.find(b => b.email === email);
+            }
+            
+            if (userExists) {
+                forgotSuccess.style.display = 'block';
+                setTimeout(() => {
+                    closeModal(forgotModal);
+                    openModal(loginModal);
+                    forgotSuccess.style.display = 'none';
+                }, 3000);
+            } else {
+                alert('No account found with this email address.');
+            }
+        }
+
+        // Set max date for date of birth
+        const today = new Date();
+        const maxDate = new Date(today.getFullYear() - 18, today.getMonth(), today.getDate());
+        document.getElementById('dateOfBirth').max = maxDate.toISOString().split('T')[0];
+
+        // Function to update the time display
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true
+            };
+            const timeString = now.toLocaleDateString('en-US', options);
+            document.getElementById('timeTooltip').innerHTML = 
+                `Hospital Hours: 9:00 AM - 4:00 PM<br>
+                 Open Monday to Saturday<br>
+                 Current Time: ${timeString}`;
+        }
+        
+        // Update time immediately and then every second
+        updateTime();
+        setInterval(updateTime, 1000);
+    </script>
+</body>
+</html>

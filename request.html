@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - B-Link Samtse</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffe8ec 0%, #f9f9f9 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: #c8102e;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0.8rem;
+            border-radius: 4px;
+        }
+        
+        nav ul li a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .user-info {
+            display: none;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+        
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            color: #c8102e;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .dashboard-btn {
+            background-color: white;
+            color: #c8102e;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dashboard-btn:hover {
+            background-color: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        /* Request Page Styles */
+        .request-hero {
+            padding: 3rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, #ecf36e 0%, #c590df 100%);
+            color: white;
+        }
+        
+        .request-hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .request-hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .request-container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        
+        .request-form {
+            background-color: white;
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-bottom: 3rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c8102e;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .urgency-level {
+            display: flex;
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+        
+        .urgency-btn {
+            flex: 1;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .urgency-btn.active {
+            border-color: #c8102e;
+            background-color: #fff3f3;
+            color: #c8102e;
+            font-weight: bold;
+        }
+        
+        .urgency-high {
+            border-left: 4px solid #dc3545;
+        }
+        
+        .urgency-medium {
+            border-left: 4px solid #ffc107;
+        }
+        
+        .urgency-low {
+            border-left: 4px solid #28a745;
+        }
+        
+        .submit-btn {
+            background-color: #c8102e;
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .submit-btn:hover {
+            background-color: #a50d25;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(200, 16, 46, 0.3);
+        }
+        
+        .success-message {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            text-align: center;
+            color: #2e7d32;
+            display: none;
+        }
+        
+        .success-message i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: linear-gradient(to right, #222, #333);
+            color: white;
+            padding: 3rem 2rem 1.5rem;
+            margin-top: 0;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-logo-img {
+            height: 45px;
+            width: auto;
+        }
+        
+        .footer-logo-text {
+            font-size: 1.6rem;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .footer-description {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            max-width: 300px;
+        }
+        
+        .footer-heading {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+            color: white;
+        }
+        
+        .footer-heading::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background-color: #c8102e;
+            border-radius: 2px;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .footer-links a i {
+            width: 20px;
+            text-align: center;
+            color: #c8102e;
+        }
+        
+        .contact-info {
+            list-style: none;
+        }
+        
+        .contact-info li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        
+        .contact-info i {
+            color: #c8102e;
+            margin-top: 3px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .contact-info span {
+            color: #ccc;
+            line-height: 1.5;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: #c8102e;
+            transform: translateY(-3px);
+        }
+        
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 2.5rem auto 0;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        .footer-bottom p {
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            nav ul li {
+                margin: 0 0.5rem;
+            }
+            
+            .user-info {
+                margin-top: 1rem;
+                justify-content: center;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .urgency-level {
+                flex-direction: column;
+            }
+            
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .footer-heading::after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-logo {
+                justify-content: center;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header (Same as Homepage) -->
+    <header>
+        <div class="logo-container">
+            <img src="t.jpg" alt="B-Link Samtse Logo" class="logo-img">
+            <div class="logo-text">B-Link Samtse</div>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="aboutus.html">About us</a></li>
+                <li><a href="awareness.html">Awareness</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+        </nav>
+        <div class="user-info" id="userInfo">
+            <div class="user-avatar" id="userAvatar">JD</div>
+            <span id="userName">John Doe</span>
+            <button class="dashboard-btn" id="dashboardBtn">Dashboard</button>
+        </div>
+    </header>
+
+    <!-- Request Blood Content -->
+    <section class="request-hero">
+        <h1>Request Blood</h1>
+        <p>Fill out the form below to request blood. Our hospital staff will contact you as soon as possible.</p>
+    </section>
+
+    <section class="request-container">
+        <div class="request-form">
+            <form id="bloodRequestForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName">Patient Name *</label>
+                        <input type="text" id="patientName" name="patientName" required placeholder="Enter patient's full name">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="Enter phone number">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter email address">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bloodType">Required Blood Type *</label>
+                        <select id="bloodType" name="bloodType" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                            <option value="unknown">Don't Know</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="units">Amount Required (ml) *</label>
+                        <select id="units" name="units" required>
+                            <option value="">Select Amount</option>
+                            <option value="350">350 ml</option>
+                            <option value="450">450 ml</option>
+                            <option value="500">500 ml</option>
+                            <option value="700">700 ml</option>
+                            <option value="900">900 ml</option>
+                            <option value="1000">1000 ml</option>
+                            <option value="custom">Custom Amount</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="customAmountContainer" style="display: none;">
+                        <label for="customAmount">Custom Amount (ml)</label>
+                        <input type="number" id="customAmount" name="customAmount" min="100" max="5000" placeholder="Enter amount in ml">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="hospital">Hospital Name *</label>
+                    <input type="text" id="hospital" name="hospital" required placeholder="Enter hospital name">
+                </div>
+
+                <div class="form-group">
+                    <label>Urgency Level *</label>
+                    <div class="urgency-level">
+                        <div class="urgency-btn urgency-high" data-level="high">
+                            <i class="fas fa-exclamation-triangle"></i><br>
+                            High<br>
+                            <small>Emergency</small>
+                        </div>
+                        <div class="urgency-btn urgency-medium" data-level="medium">
+                            <i class="fas fa-exclamation-circle"></i><br>
+                            Medium<br>
+                            <small>Within 24 hours</small>
+                        </div>
+                        <div class="urgency-btn urgency-low" data-level="low">
+                            <i class="fas fa-info-circle"></i><br>
+                            Low<br>
+                            <small>Scheduled surgery</small>
+                        </div>
+                    </div>
+                    <input type="hidden" id="urgency" name="urgency" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="requiredDate">Required Date *</label>
+                    <input type="date" id="requiredDate" name="requiredDate" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="additionalInfo">Additional Information</label>
+                    <textarea id="additionalInfo" name="additionalInfo" rows="4" placeholder="Any additional details about the patient's condition or special requirements..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <i class="fas fa-paper-plane"></i> Submit Blood Request
+                </button>
+            </form>
+
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <span>Your blood request has been submitted successfully! Hospital staff will contact you soon.</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer (Same as Homepage) -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <div class="footer-logo">
+                    <img src="t.jpg" alt="B-Link Samtse Logo" class="footer-logo-img">
+                    <div class="footer-logo-text">B-Link Samtse</div>
+                </div>
+                <p class="footer-description">
+                    Saving lives through voluntary blood donation. Join our community of heroes and make a difference in someone's life today.
+                </p>
+                <div class="social-links">
+                    <a href="https://share.google/XkWl638X7sPEdINGM" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://share.google/C0ogXNsZNHdPaPQbt" class="social-link" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    <a href="https://share.google/hZKMKsraaNqESvwmN" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://share.google/E2cOvc53EgQTay8mY" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="aboutus.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="eligibility.html"><i class="fas fa-chevron-right"></i> Donor Eligibility</a></li>
+                    <li><a href="btypes.html"><i class="fas fa-chevron-right"></i> Blood Types</a></li>
+                    <li><a href="success-stories.html"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Resources</h3>
+                <ul class="footer-links">
+                    <li><a href="success-stories.html"><i class="fas fa-chevron-right"></i> Success Stories</a></li>
+                    <li><a href="request.html"><i class="fas fa-chevron-right"></i> Request Blood</a></li>
+                    <li><a href="https://share.google/q9gcfHFFn7hBuBo48" target="_blank"><i class="fas fa-chevron-right"></i> Blood Donation Guidelines</a></li>
+                    <li><a href="https://youtu.be/FXmkVg8a2Mo?si=aYDvx06rSHSM7jWk" target="_blank"><i class="fas fa-chevron-right"></i> Educational Video</a></li>
+                    <li><a href="https://share.google/1bV3zoJfUjJyYHVvh" target="_blank"><i class="fas fa-chevron-right"></i> Health & Safety Info</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3 class="footer-heading">Contact Info</h3>
+                <ul class="contact-info">
+                    <li><i class="fas fa-map-marker-alt"></i><span>Samtse, Bhutan</span></li>
+                    <li><i class="fas fa-phone"></i><span>+975-XX-XXXXXX</span></li>
+                    <li><i class="fas fa-envelope"></i><span>info@blinksamtse.org</span></li>
+                    <li><i class="fas fa-clock"></i><span>Mon - Sat: 9:00 AM - 4:00 PM</span></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 B-Link Samtse. All rights reserved.</p>
+            <p>Designed with <i class="fas fa-heart" style="color: #c8102e;"></i> to save lives</p>
+        </div>
+    </footer>
+
+    <script>
+        // Data storage key
+        const BLOOD_REQUESTS_KEY = 'bloodRequests';
+
+        // DOM Elements
+        const bloodRequestForm = document.getElementById('bloodRequestForm');
+        const successMessage = document.getElementById('successMessage');
+        const urgencyBtns = document.querySelectorAll('.urgency-btn');
+        const urgencyInput = document.getElementById('urgency');
+        const userInfo = document.getElementById('userInfo');
+        const userName = document.getElementById('userName');
+        const userAvatar = document.getElementById('userAvatar');
+        const dashboardBtn = document.getElementById('dashboardBtn');
+        const unitsSelect = document.getElementById('units');
+        const customAmountContainer = document.getElementById('customAmountContainer');
+        const customAmountInput = document.getElementById('customAmount');
+
+        // Check if user is logged in
+        const currentUser = JSON.parse(localStorage.getItem('currentUser')) || null;
+        if (currentUser) {
+            userInfo.style.display = 'flex';
+            userName.textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            userAvatar.textContent = `${currentUser.firstName[0]}${currentUser.lastName[0]}`;
+        }
+
+        // Urgency level selection
+        urgencyBtns.forEach(btn => {
+            btn.addEventListener('click', function() {
+                urgencyBtns.forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+                urgencyInput.value = this.getAttribute('data-level');
+            });
+        });
+
+        // Show/hide custom amount field
+        unitsSelect.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                customAmountContainer.style.display = 'block';
+                customAmountInput.required = true;
+            } else {
+                customAmountContainer.style.display = 'none';
+                customAmountInput.required = false;
+            }
+        });
+
+        // Form submission
+        bloodRequestForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const formData = new FormData(this);
+            
+            // Determine the amount value
+            let amountValue;
+            if (formData.get('units') === 'custom') {
+                amountValue = formData.get('customAmount') + ' ml';
+            } else {
+                amountValue = formData.get('units') + ' ml';
+            }
+            
+            const requestData = {
+                id: 'req_' + Date.now(),
+                patientName: formData.get('patientName'),
+                phone: formData.get('phone'),
+                email: formData.get('email'),
+                bloodType: formData.get('bloodType'),
+                units: amountValue,
+                hospital: formData.get('hospital'),
+                urgency: formData.get('urgency'),
+                requiredDate: formData.get('requiredDate'),
+                additionalInfo: formData.get('additionalInfo'),
+                status: 'pending',
+                createdAt: new Date().toISOString()
+            };
+
+            // Debug: Log the data being saved
+            console.log('Saving blood request:', requestData);
+
+            // Save to localStorage
+            const requests = JSON.parse(localStorage.getItem(BLOOD_REQUESTS_KEY)) || [];
+            requests.push(requestData);
+            localStorage.setItem(BLOOD_REQUESTS_KEY, JSON.stringify(requests));
+
+            // Debug: Verify data was saved
+            console.log('All blood requests:', JSON.parse(localStorage.getItem(BLOOD_REQUESTS_KEY)));
+
+            // Show success message
+            successMessage.style.display = 'block';
+            bloodRequestForm.reset();
+            urgencyBtns.forEach(b => b.classList.remove('active'));
+            urgencyInput.value = '';
+            customAmountContainer.style.display = 'none';
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 5000);
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('requiredDate').min = today;
+
+        // Dashboard button functionality
+        dashboardBtn.addEventListener('click', function() {
+            if (currentUser && currentUser.type === 'bloodBank') {
+                window.location.href = 'bdashboard.html';
+            } else {
+                window.location.href = 'dashboard.html';
+            }
+        });
+    </script>
+</body>
+</html>

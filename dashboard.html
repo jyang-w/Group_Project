@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B-Link Samtse - Donor Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        header {
+            background-color: #c8102e;
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: bold;
+        }
+        
+        /* User Profile Dropdown */
+        .user-profile {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+        }
+        
+        .profile-pic {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c8102e;
+            font-weight: bold;
+            font-size: 1rem;
+        }
+        
+        .user-info {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .user-name {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .user-email {
+            font-size: 0.8rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+        
+        .dropdown-arrow {
+            transition: transform 0.3s ease;
+        }
+        
+        .user-profile.active .dropdown-arrow {
+            transform: rotate(180deg);
+        }
+        
+        .dropdown-menu {
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            width: 150px;
+            padding: 0.5rem 0;
+            margin-top: 10px;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .user-profile.active .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            padding: 0.8rem 1.2rem;
+            color: #333;
+            text-decoration: none;
+            transition: background-color 0.2s ease;
+            border: none;
+            background: none;
+            width: 100%;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+        
+        .dropdown-item i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+            color: #666;
+        }
+        
+        .dropdown-item:hover {
+            background-color: #f5f5f5;
+        }
+        
+        .dropdown-item.logout {
+            color: #c8102e;
+        }
+        
+        .dropdown-item.logout i {
+            color: #c8102e;
+        }
+        
+        /* Dashboard Section */
+        .dashboard-section {
+            flex: 1;
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .welcome-message h1 {
+            color: #c8102e;
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .welcome-message p {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .dashboard-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .card-header i {
+            font-size: 1.5rem;
+            color: #c8102e;
+            margin-right: 0.8rem;
+        }
+        
+        .card-header h2 {
+            font-size: 1.3rem;
+            color: #333;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .form-group input, 
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #c8102e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.2);
+        }
+        
+        .btn {
+            background-color: #c8102e;
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #a50d25;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-outline {
+            background-color: white;
+            color: #c8102e;
+            border: 2px solid #c8102e;
+        }
+        
+        .btn-outline:hover {
+            background-color: #f8f8f8;
+        }
+        
+        .btn-danger {
+            background-color: #dc3545;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c82333;
+        }
+        
+        .btn-success {
+            background-color: #28a745;
+        }
+        
+        .btn-success:hover {
+            background-color: #218838;
+        }
+        
+        .appointment-status {
+            display: inline-block;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-left: 0.5rem;
+        }
+        
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        
+        .status-confirmed {
+            background-color: #d1edff;
+            color: #004085;
+        }
+        
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        
+        .donation-history {
+            margin-top: 1rem;
+        }
+        
+        .history-item {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .history-date {
+            font-weight: bold;
+            color: #c8102e;
+        }
+        
+        .history-location {
+            color: #666;
+        }
+        
+        .no-history {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 1.5rem;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        
+        .success-message {
+            background-color: #e8f5e9;
+            border: 1px solid #4caf50;
+            border-radius: 4px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+            color: #2e7d32;
+            display: none;
+        }
+        
+        .success-message i {
+            margin-right: 8px;
+            font-size: 1.2rem;
+        }
+        
+        /* Notification Styles */
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background-color: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .notification-item {
+            padding: 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 4px;
+            margin-bottom: 0.8rem;
+            background-color: #f8f9fa;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .notification-item.unread {
+            background-color: #e3f2fd;
+            border-left: 4px solid #c8102e;
+        }
+        
+        .notification-item:hover {
+            background-color: #e9ecef;
+        }
+        
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .notification-title {
+            font-weight: bold;
+            color: #c8102e;
+            font-size: 1rem;
+        }
+        
+        .notification-date {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .notification-message {
+            color: #333;
+            margin-bottom: 0.5rem;
+            line-height: 1.4;
+        }
+        
+        .notification-details {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+        
+        .notification-actions {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .notification-btn {
+            padding: 0.3rem 0.8rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .notification-btn.primary {
+            background-color: #c8102e;
+            color: white;
+        }
+        
+        .notification-btn.primary:hover {
+            background-color: #a50d25;
+        }
+        
+        .notification-btn.secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+        
+        .notification-btn.secondary:hover {
+            background-color: #545b62;
+        }
+        
+        .notification-btn.success {
+            background-color: #28a745;
+            color: white;
+        }
+        
+        .notification-btn.success:hover {
+            background-color: #218838;
+        }
+        
+        .notification-btn.delete {
+            background-color: transparent;
+            color: #dc3545;
+            border: 1px solid #dc3545;
+        }
+        
+        .notification-btn.delete:hover {
+            background-color: #dc3545;
+            color: white;
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .modal-header h2 {
+            color: #c8102e;
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+        
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: auto;
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                padding: 1rem;
+            }
+            
+            .logo-container {
+                margin-bottom: 0;
+            }
+            
+            .dashboard-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1rem;
+            }
+            
+            .user-profile {
+                align-self: flex-end;
+            }
+            
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .notification-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="logo-container">
+            <img src="t.jpg" alt="B-Link Samtse Logo" class="logo-img">
+            <div class="logo-text">B-Link Samtse</div>
+        </div>
+        
+        <!-- User Profile Dropdown -->
+        <div class="user-profile" id="userProfile">
+            <div class="profile-pic" id="userAvatar">JY</div>
+            <div class="user-info">
+                <div class="user-name" id="userDisplayName">Jamyang Yangzom</div>
+                <div class="user-email" id="userEmail">08230130.sce@rub.edu.pt</div>
+            </div>
+            <i class="fas fa-chevron-down dropdown-arrow"></i>
+            
+            <div class="dropdown-menu">
+                <button class="dropdown-item logout" id="logoutBtn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    Sign Out
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <section class="dashboard-section">
+        <div class="dashboard-header">
+            <div class="welcome-message">
+                <h1 id="welcomeTitle">Welcome, Jamyang!</h1>
+                <p id="welcomeSubtitle">Thank you for being a life-saving blood donor</p>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Personal Information Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-user"></i>
+                    <h2>Personal Information</h2>
+                </div>
+                <form id="personalInfoForm">
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+                        <input type="text" id="fullName" name="fullName" value="Jamyang Yangzom" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" value="08230130.sce@rub.edu.pt" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" name="address" rows="2" placeholder="Enter your address"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bloodType">Blood Type</label>
+                        <select id="bloodType" name="bloodType" required>
+                            <option value="">Select Blood Type</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Save Information</button>
+                </form>
+                <div class="success-message" id="personalInfoSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Personal information saved successfully!</span>
+                </div>
+            </div>
+
+            <!-- Schedule Donation Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-calendar-plus"></i>
+                    <h2>Schedule Next Donation</h2>
+                </div>
+                <form id="scheduleForm">
+                    <div class="form-group">
+                        <label for="donationDate">Preferred Date</label>
+                        <input type="date" id="donationDate" name="donationDate" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="donationTime">Preferred Time</label>
+                        <select id="donationTime" name="donationTime" required>
+                            <option value="">Select Time</option>
+                            <option value="09:00">9:00 AM</option>
+                            <option value="10:00">10:00 AM</option>
+                            <option value="11:00">11:00 AM</option>
+                            <option value="12:00">12:00 PM</option>
+                            <option value="13:00">1:00 PM</option>
+                            <option value="14:00">2:00 PM</option>
+                            <option value="15:00">3:00 PM</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bloodAmount">Blood Amount to Donate</label>
+                        <select id="bloodAmount" name="bloodAmount" required>
+                            <option value="">Select Amount</option>
+                            <option value="0.35">350 ml</option>
+                            <option value="0.45">450 ml (Standard)</option>
+                            <option value="0.5">500 ml</option>
+                        </select>
+                    </div>
+                    
+                    <button type="submit" class="btn">Schedule Donation</button>
+                </form>
+                <div class="success-message" id="scheduleSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <span>Donation scheduled successfully! Waiting for hospital confirmation.</span>
+                </div>
+            </div>
+
+            <!-- Notifications Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-bell"></i>
+                    <h2>Notifications</h2>
+                    <div class="notification-badge" id="notificationBadge" style="display: none;">0</div>
+                </div>
+                <div id="notificationsContainer">
+                    <div class="no-history" id="noNotificationsMessage">
+                        You don't have any notifications.
+                    </div>
+                    <!-- Notifications will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Appointment Status Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-clock"></i>
+                    <h2>Appointment Status</h2>
+                </div>
+                <div id="appointmentStatusContainer">
+                    <div class="no-history" id="noAppointmentMessage">
+                        You don't have any scheduled appointments.
+                    </div>
+                    <!-- Appointment status will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Donation History Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-history"></i>
+                    <h2>Donation History</h2>
+                </div>
+                <div class="donation-history" id="donationHistoryContainer">
+                    <div class="no-history" id="noHistoryMessage">
+                        You haven't made any confirmed donations yet.
+                    </div>
+                    <!-- History items will be added here dynamically -->
+                </div>
+            </div>
+
+            <!-- Account Management Card -->
+            <div class="dashboard-card">
+                <div class="card-header">
+                    <i class="fas fa-cog"></i>
+                    <h2>Account Management</h2>
+                </div>
+                <div class="form-group">
+                    <label for="accountStatus">Account Status</label>
+                    <input type="text" id="accountStatus" value="Active" readonly style="background-color: #f0f0f0;">
+                </div>
+                
+                <div class="action-buttons">
+                    <button class="btn btn-outline" id="changePasswordBtn">Change Password</button>
+                    <button class="btn btn-outline" id="deactivateBtn">Deactivate Account</button>
+                    <button class="btn btn-danger" id="deleteAccountBtn">Delete Account</button>
+                </div>
+                
+                <div class="success-message" id="accountSuccess">
+                    <i class="fas fa-check-circle"></i>
+                    <span id="accountMessage"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Change Password Modal -->
+    <div class="modal" id="changePasswordModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Change Password</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <form id="changePasswordForm">
+                <div class="form-group">
+                    <label for="currentPassword">Current Password</label>
+                    <input type="password" id="currentPassword" name="currentPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="newPassword">New Password</label>
+                    <input type="password" id="newPassword" name="newPassword" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirmNewPassword">Confirm New Password</label>
+                    <input type="password" id="confirmNewPassword" name="confirmNewPassword" required>
+                </div>
+                
+                <button type="submit" class="btn">Update Password</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Deactivate Account Modal -->
+    <div class="modal" id="deactivateModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Deactivate Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p>Are you sure you want to deactivate your account? You can reactivate it anytime by logging in again.</p>
+            <div class="action-buttons" style="margin-top: 1.5rem;">
+                <button class="btn btn-outline" id="cancelDeactivate">Cancel</button>
+                <button class="btn" id="confirmDeactivate">Deactivate Account</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Delete Account Modal -->
+    <div class="modal" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Delete Account</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <p style="color: #dc3545; font-weight: bold;">Warning: This action cannot be undone. All your data will be permanently deleted.</p>
+            <p>Are you sure you want to delete your account?</p>
+            <div class="action-buttons" style="margin-top: 1.5rem;">
+                <button class="btn btn-outline" id="cancelDelete">Cancel</button>
+                <button class="btn btn-danger" id="confirmDelete">Delete Account Permanently</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2025 B-Link Samtse. All rights reserved.</p>
+        <p>Contact: info@blinksamtse.org | Phone: +975-XX-XXXXXX</p>
+    </footer>
+
+    <script>
+        // Data storage keys
+        const APPOINTMENTS_KEY = 'bloodDonationAppointments';
+        const CONFIRMED_DONATIONS_KEY = 'confirmedBloodDonations';
+        const DONORS_KEY = 'bloodDonationUsers';
+        const NOTIFICATIONS_KEY = 'donorNotifications';
+        
+        // User data management
+        let userData = JSON.parse(localStorage.getItem('currentUser')) || {};
+        
+        // Initialize dashboard
+        function initializeDashboard() {
+            // Load user data if exists
+            if (userData && userData.firstName) {
+                document.getElementById('fullName').value = `${userData.firstName} ${userData.lastName || ''}`;
+                document.getElementById('email').value = userData.email || '';
+                document.getElementById('phone').value = userData.phone || '';
+                document.getElementById('address').value = userData.address || '';
+                document.getElementById('bloodType').value = userData.bloodType || '';
+                
+                // Update welcome message
+                document.getElementById('welcomeTitle').textContent = `Welcome, ${userData.firstName}!`;
+                document.getElementById('userDisplayName').textContent = `${userData.firstName} ${userData.lastName || ''}`;
+                document.getElementById('userEmail').textContent = userData.email || '';
+                document.getElementById('userAvatar').textContent = 
+                    `${userData.firstName[0]}${(userData.lastName || '')[0] || ''}`;
+            }
+            
+            // Load appointment status, donation history, and notifications
+            updateAppointmentStatus();
+            updateDonationHistory();
+            updateNotifications();
+            
+            // Set up auto-refresh for notifications every 10 seconds
+            setInterval(updateNotifications, 10000);
+        }
+        
+        // Update appointment status display
+        function updateAppointmentStatus() {
+            const container = document.getElementById('appointmentStatusContainer');
+            const noAppointmentMessage = document.getElementById('noAppointmentMessage');
+            const appointments = JSON.parse(localStorage.getItem(APPOINTMENTS_KEY)) || [];
+            
+            // Filter appointments for current user
+            const userAppointments = appointments.filter(apt => apt.donorId === userData.id);
+            
+            if (userAppointments.length === 0) {
+                noAppointmentMessage.style.display = 'block';
+                return;
+            }
+            
+            noAppointmentMessage.style.display = 'none';
+            
+            // Clear existing appointment items (except the no appointment message)
+            const existingItems = container.querySelectorAll('.history-item');
+            existingItems.forEach(item => item.remove());
+            
+            // Add appointment status items
+            userAppointments.forEach(apt => {
+                const appointmentItem = document.createElement('div');
+                appointmentItem.className = 'history-item';
+                
+                const formattedDate = new Date(apt.date).toLocaleDateString();
+                let statusClass = 'status-pending';
+                let statusText = 'Pending';
+                
+                if (apt.status === 'confirmed') {
+                    statusClass = 'status-confirmed';
+                    statusText = 'Confirmed';
+                } else if (apt.status === 'completed') {
+                    statusClass = 'status-completed';
+                    statusText = 'Completed';
+                }
+                
+                appointmentItem.innerHTML = `
+                    <div>
+                        <div class="history-date">${formattedDate} at ${apt.time}</div>
+                        <div class="history-location">${apt.amount} liters</div>
+                    </div>
+                    <div>
+                        <span class="appointment-status ${statusClass}">${statusText}</span>
+                    </div>
+                `;
+                container.appendChild(appointmentItem);
+            });
+        }
+        
+        // Update donation history display (only shows completed donations)
+        function updateDonationHistory() {
+            const container = document.getElementById('donationHistoryContainer');
+            const noHistoryMessage = document.getElementById('noHistoryMessage');
+            const confirmedDonations = JSON.parse(localStorage.getItem(CONFIRMED_DONATIONS_KEY)) || [];
+            
+            // Filter donations for current user
+            const userDonations = confirmedDonations.filter(donation => donation.donorId === userData.id);
+            
+            if (userDonations.length === 0) {
+                noHistoryMessage.style.display = 'block';
+                return;
+            }
+            
+            noHistoryMessage.style.display = 'none';
+            
+            // Clear existing history items (except the no history message)
+            const existingItems = container.querySelectorAll('.history-item');
+            existingItems.forEach(item => item.remove());
+            
+            // Add donation history items
+            userDonations.forEach(donation => {
+                const historyItem = document.createElement('div');
+                historyItem.className = 'history-item';
+                
+                const formattedDate = new Date(donation.date).toLocaleDateString();
+                
+                historyItem.innerHTML = `
+                    <div>
+                        <div class="history-date">${formattedDate}</div>
+                        <div class="history-location">${donation.time} - ${donation.amount} liters</div>
+                    </div>
+                    <div style="font-weight: bold; color: #28a745;">Completed</div>
+                `;
+                container.appendChild(historyItem);
+            });
+        }
+        
+        // Update notifications display
+        function updateNotifications() {
+            const container = document.getElementById('notificationsContainer');
+            const noNotificationsMessage = document.getElementById('noNotificationsMessage');
+            const notificationBadge = document.getElementById('notificationBadge');
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            
+            // Filter notifications for current user
+            const userNotifications = notifications.filter(notification => notification.donorId === userData.id);
+            
+            if (userNotifications.length === 0) {
+                noNotificationsMessage.style.display = 'block';
+                notificationBadge.style.display = 'none';
+                return;
+            }
+            
+            noNotificationsMessage.style.display = 'none';
+            
+            // Count unread notifications
+            const unreadCount = userNotifications.filter(notification => notification.status === 'unread').length;
+            if (unreadCount > 0) {
+                notificationBadge.textContent = unreadCount;
+                notificationBadge.style.display = 'flex';
+            } else {
+                notificationBadge.style.display = 'none';
+            }
+            
+            // Clear existing notification items (except the no notifications message)
+            const existingItems = container.querySelectorAll('.notification-item');
+            existingItems.forEach(item => item.remove());
+            
+            // Sort notifications by date (newest first)
+            userNotifications.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            // Add notification items
+            userNotifications.forEach(notification => {
+                const notificationItem = document.createElement('div');
+                notificationItem.className = `notification-item ${notification.status === 'unread' ? 'unread' : ''}`;
+                
+                const formattedDate = new Date(notification.createdAt).toLocaleDateString();
+                
+                // Generate a generic patient identifier instead of using the actual name
+                const patientIdentifier = notification.patientId ? `Patient ID: ${notification.patientId.substring(0, 8)}` : 'Emergency Case';
+                
+                let actionButtons = '';
+                if (notification.type === 'blood_request' && notification.status === 'unread') {
+                    actionButtons = `
+                        <div class="notification-actions">
+                            <button class="notification-btn primary mark-read-btn" data-id="${notification.id}">Mark as Read</button>
+                            <button class="notification-btn success accept-btn" data-id="${notification.id}">Accept Request</button>
+                            <button class="notification-btn secondary decline-btn" data-id="${notification.id}">Decline</button>
+                            <button class="notification-btn delete delete-btn" data-id="${notification.id}">Delete</button>
+                        </div>
+                    `;
+                } else if (notification.type === 'blood_request') {
+                    actionButtons = `
+                        <div class="notification-actions">
+                            <button class="notification-btn primary mark-unread-btn" data-id="${notification.id}">Mark as Unread</button>
+                            <button class="notification-btn delete delete-btn" data-id="${notification.id}">Delete</button>
+                        </div>
+                    `;
+                } else {
+                    actionButtons = `
+                        <div class="notification-actions">
+                            <button class="notification-btn delete delete-btn" data-id="${notification.id}">Delete</button>
+                        </div>
+                    `;
+                }
+                
+                notificationItem.innerHTML = `
+                    <div class="notification-header">
+                        <div class="notification-title">${notification.title || 'Blood Donation Request'}</div>
+                        <div class="notification-date">${formattedDate}</div>
+                    </div>
+                    <div class="notification-message">${notification.message}</div>
+                    <div class="notification-details">
+                        <strong>Case:</strong> ${patientIdentifier} | 
+                        <strong>Blood Type:</strong> ${notification.bloodType || 'N/A'} | 
+                        <strong>Hospital:</strong> ${notification.hospital || 'N/A'}
+                    </div>
+                    ${notification.appointmentDate ? `
+                        <div class="notification-details">
+                            <strong>Scheduled Date:</strong> ${notification.appointmentDate} | 
+                            <strong>Time:</strong> ${notification.appointmentTime}
+                        </div>
+                    ` : ''}
+                    ${actionButtons}
+                `;
+                container.appendChild(notificationItem);
+            });
+            
+            // Add event listeners to notification buttons
+            document.querySelectorAll('.mark-read-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const notificationId = this.getAttribute('data-id');
+                    markNotificationAsRead(notificationId);
+                });
+            });
+            
+            document.querySelectorAll('.mark-unread-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const notificationId = this.getAttribute('data-id');
+                    markNotificationAsUnread(notificationId);
+                });
+            });
+            
+            document.querySelectorAll('.accept-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const notificationId = this.getAttribute('data-id');
+                    acceptBloodRequest(notificationId);
+                });
+            });
+            
+            document.querySelectorAll('.decline-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const notificationId = this.getAttribute('data-id');
+                    declineBloodRequest(notificationId);
+                });
+            });
+            
+            document.querySelectorAll('.delete-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const notificationId = this.getAttribute('data-id');
+                    deleteNotification(notificationId);
+                });
+            });
+        }
+        
+        // Mark notification as read
+        function markNotificationAsRead(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const notificationIndex = notifications.findIndex(n => n.id === notificationId);
+            
+            if (notificationIndex !== -1) {
+                notifications[notificationIndex].status = 'read';
+                localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+                updateNotifications();
+            }
+        }
+        
+        // Mark notification as unread
+        function markNotificationAsUnread(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const notificationIndex = notifications.findIndex(n => n.id === notificationId);
+            
+            if (notificationIndex !== -1) {
+                notifications[notificationIndex].status = 'unread';
+                localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+                updateNotifications();
+            }
+        }
+        
+        // Delete notification
+        function deleteNotification(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const filteredNotifications = notifications.filter(n => n.id !== notificationId);
+            localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(filteredNotifications));
+            updateNotifications();
+        }
+        
+        // Accept blood request
+        function acceptBloodRequest(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const notificationIndex = notifications.findIndex(n => n.id === notificationId);
+            
+            if (notificationIndex !== -1) {
+                const notification = notifications[notificationIndex];
+                
+                // Create appointment from the notification
+                const appointments = JSON.parse(localStorage.getItem(APPOINTMENTS_KEY)) || [];
+                const newAppointment = {
+                    id: 'appt_' + Date.now(),
+                    donorId: userData.id,
+                    date: notification.appointmentDate,
+                    time: notification.appointmentTime,
+                    amount: '450 ml',
+                    status: 'confirmed',
+                    createdAt: new Date().toISOString(),
+                    requestId: notification.requestId
+                };
+                
+                appointments.push(newAppointment);
+                localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(appointments));
+                
+                // Mark notification as read
+                notifications[notificationIndex].status = 'read';
+                localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+                
+                // Update UI
+                updateNotifications();
+                updateAppointmentStatus();
+                
+                alert('You have accepted the blood request! The appointment has been added to your schedule.');
+            }
+        }
+        
+        // Decline blood request
+        function declineBloodRequest(notificationId) {
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const notificationIndex = notifications.findIndex(n => n.id === notificationId);
+            
+            if (notificationIndex !== -1) {
+                // Mark notification as read
+                notifications[notificationIndex].status = 'read';
+                localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(notifications));
+                
+                // Update UI
+                updateNotifications();
+                
+                alert('You have declined the blood request.');
+            }
+        }
+        
+        // User Profile Dropdown Functionality
+        const userProfile = document.getElementById('userProfile');
+        const logoutBtn = document.getElementById('logoutBtn');
+        
+        // Toggle dropdown
+        userProfile.addEventListener('click', function(e) {
+            e.stopPropagation();
+            userProfile.classList.toggle('active');
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function() {
+            userProfile.classList.remove('active');
+        });
+        
+        // Logout functionality
+        logoutBtn.addEventListener('click', function() {
+            // Clear user data from localStorage
+            localStorage.removeItem('currentUser');
+            
+            // Redirect to homepage
+            window.location.href = 'home.html';
+        });
+        
+        // Form submissions
+        document.getElementById('personalInfoForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            const fullName = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            const bloodType = document.getElementById('bloodType').value;
+            
+            // Extract first and last name
+            const nameParts = fullName.split(' ');
+            const firstName = nameParts[0];
+            const lastName = nameParts.slice(1).join(' ');
+            
+            // Update user data
+            userData = {
+                ...userData,
+                firstName,
+                lastName,
+                email,
+                phone,
+                address,
+                bloodType
+            };
+            
+            // Save to localStorage as currentUser
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            // ALSO UPDATE THE USER IN THE bloodDonationUsers ARRAY (for hospital staff dashboard)
+            const allUsers = JSON.parse(localStorage.getItem(DONORS_KEY)) || [];
+            const userIndex = allUsers.findIndex(u => u.id === userData.id);
+            
+            if (userIndex !== -1) {
+                allUsers[userIndex] = {
+                    ...allUsers[userIndex],
+                    firstName,
+                    lastName,
+                    email,
+                    phone,
+                    address,
+                    bloodType
+                };
+                localStorage.setItem(DONORS_KEY, JSON.stringify(allUsers));
+            }
+            
+            // Update UI
+            document.getElementById('welcomeTitle').textContent = `Welcome, ${firstName}!`;
+            document.getElementById('userDisplayName').textContent = fullName;
+            document.getElementById('userEmail').textContent = email;
+            document.getElementById('userAvatar').textContent = 
+                `${firstName[0]}${(lastName || '')[0] || ''}`;
+            
+            // Show success message
+            document.getElementById('personalInfoSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('personalInfoSuccess').style.display = 'none';
+            }, 3000);
+        });
+
+        document.getElementById('scheduleForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const donationDate = document.getElementById('donationDate').value;
+            const donationTime = document.getElementById('donationTime').value;
+            const bloodAmount = document.getElementById('bloodAmount').value;
+            
+            // Get existing appointments
+            const appointments = JSON.parse(localStorage.getItem(APPOINTMENTS_KEY)) || [];
+            
+            // Create new appointment
+            const newAppointment = {
+                id: 'appt_' + Date.now(),
+                donorId: userData.id,
+                date: donationDate,
+                time: donationTime,
+                amount: bloodAmount + ' liters',
+                status: 'pending', // pending, confirmed, completed
+                createdAt: new Date().toISOString()
+            };
+            
+            // Add to appointments
+            appointments.push(newAppointment);
+            localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(appointments));
+            
+            // Update appointment status display
+            updateAppointmentStatus();
+            
+            // Show success message
+            document.getElementById('scheduleSuccess').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('scheduleSuccess').style.display = 'none';
+            }, 3000);
+            
+            // Reset form
+            document.getElementById('scheduleForm').reset();
+        });
+
+        // Modal functionality
+        const changePasswordModal = document.getElementById('changePasswordModal');
+        const deactivateModal = document.getElementById('deactivateModal');
+        const deleteModal = document.getElementById('deleteModal');
+        
+        document.getElementById('changePasswordBtn').addEventListener('click', function() {
+            changePasswordModal.style.display = 'flex';
+        });
+        
+        document.getElementById('deactivateBtn').addEventListener('click', function() {
+            deactivateModal.style.display = 'flex';
+        });
+        
+        document.getElementById('deleteAccountBtn').addEventListener('click', function() {
+            deleteModal.style.display = 'flex';
+        });
+        
+        // Close modals
+        document.querySelectorAll('.close-modal').forEach(button => {
+            button.addEventListener('click', function() {
+                changePasswordModal.style.display = 'none';
+                deactivateModal.style.display = 'none';
+                deleteModal.style.display = 'none';
+            });
+        });
+        
+        document.getElementById('cancelDeactivate').addEventListener('click', function() {
+            deactivateModal.style.display = 'none';
+        });
+        
+        document.getElementById('cancelDelete').addEventListener('click', function() {
+            deleteModal.style.display = 'none';
+        });
+        
+        // Confirm actions
+        document.getElementById('confirmDeactivate').addEventListener('click', function() {
+            document.getElementById('accountStatus').value = 'Deactivated';
+            document.getElementById('accountMessage').textContent = 'Account deactivated successfully!';
+            document.getElementById('accountSuccess').style.display = 'block';
+            deactivateModal.style.display = 'none';
+            
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 2000);
+        });
+        
+        document.getElementById('confirmDelete').addEventListener('click', function() {
+            // Clear user data
+            localStorage.removeItem('currentUser');
+            
+            // Remove user from bloodDonationUsers array
+            const allUsers = JSON.parse(localStorage.getItem(DONORS_KEY)) || [];
+            const filteredUsers = allUsers.filter(u => u.id !== userData.id);
+            localStorage.setItem(DONORS_KEY, JSON.stringify(filteredUsers));
+            
+            // Remove user's appointments
+            const appointments = JSON.parse(localStorage.getItem(APPOINTMENTS_KEY)) || [];
+            const filteredAppointments = appointments.filter(apt => apt.donorId !== userData.id);
+            localStorage.setItem(APPOINTMENTS_KEY, JSON.stringify(filteredAppointments));
+            
+            // Remove user's notifications
+            const notifications = JSON.parse(localStorage.getItem(NOTIFICATIONS_KEY)) || [];
+            const filteredNotifications = notifications.filter(n => n.donorId !== userData.id);
+            localStorage.setItem(NOTIFICATIONS_KEY, JSON.stringify(filteredNotifications));
+            
+            document.getElementById('accountMessage').textContent = 'Account deleted successfully!';
+            document.getElementById('accountSuccess').style.display = 'block';
+            deleteModal.style.display = 'none';
+            
+            setTimeout(() => {
+                window.location.href = 'home.html';
+            }, 2000);
+        });
+        
+        // Change password form
+        document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmNewPassword = document.getElementById('confirmNewPassword').value;
+            
+            if (newPassword !== confirmNewPassword) {
+                alert('New passwords do not match!');
+                return;
+            }
+            
+            if (newPassword.length < 6) {
+                alert('Password must be at least 6 characters long');
+                return;
+            }
+            
+            // Update password in user data
+            userData.password = newPassword;
+            localStorage.setItem('currentUser', JSON.stringify(userData));
+            
+            // Also update in bloodDonationUsers array
+            const allUsers = JSON.parse(localStorage.getItem(DONORS_KEY)) || [];
+            const userIndex = allUsers.findIndex(u => u.id === userData.id);
+            
+            if (userIndex !== -1) {
+                allUsers[userIndex].password = newPassword;
+                localStorage.setItem(DONORS_KEY, JSON.stringify(allUsers));
+            }
+            
+            document.getElementById('accountMessage').textContent = 'Password changed successfully!';
+            document.getElementById('accountSuccess').style.display = 'block';
+            changePasswordModal.style.display = 'none';
+            
+            setTimeout(() => {
+                document.getElementById('accountSuccess').style.display = 'none';
+            }, 3000);
+        });
+        
+        // Set minimum date for scheduling (tomorrow)
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('donationDate').min = tomorrow.toISOString().split('T')[0];
+        
+        // Initialize dashboard on page load
+        document.addEventListener('DOMContentLoaded', initializeDashboard);
+    </script>
+</body>
+</html>
